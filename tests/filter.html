@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../hide-shorts.css">
+<script src="../hide-shorts.js" defer></script>
+<ytd-guide-entry-renderer data-hide><a href="/shorts">Shorts</a></ytd-guide-entry-renderer>
+<ytd-guide-entry-renderer title="Shorts" data-hide><button>Open</button></ytd-guide-entry-renderer>
+<ytd-guide-entry-renderer data-hide><a href="https://www.youtube.com/shorts/clip">Open</a></ytd-guide-entry-renderer>
+<ytd-mini-guide-entry-renderer aria-label="Shorts" data-hide><button><svg></svg></button></ytd-mini-guide-entry-renderer>
+<ytd-mini-guide-entry-renderer data-hide><button aria-label="Короткие видео"><svg></svg></button></ytd-mini-guide-entry-renderer>
+<ytd-mini-guide-entry-renderer data-keep><a href="/feed/subscriptions">Subscriptions</a></ytd-mini-guide-entry-renderer>
+<ytd-guide-entry-renderer data-keep><a href="/@ShortsNews">Shorts News</a></ytd-guide-entry-renderer>
+<yt-tab-shape data-hide><a href="/@channel/shorts">Shorts</a></yt-tab-shape>
+<yt-chip-cloud-chip-renderer data-hide>Shorts</yt-chip-cloud-chip-renderer>
+<yt-chip-cloud-chip-renderer id="reused" data-hide>Короткие видео</yt-chip-cloud-chip-renderer>
+<ytd-rich-section-renderer data-hide><ytd-rich-shelf-renderer is-shorts></ytd-rich-shelf-renderer></ytd-rich-section-renderer>
+<grid-shelf-view-model data-hide><ytm-shorts-lockup-view-model-v2></ytm-shorts-lockup-view-model-v2></grid-shelf-view-model>
+<ytd-compact-video-renderer data-hide><a href="/shorts/clip">Clip</a></ytd-compact-video-renderer>
+<ytm-video-with-context-renderer data-hide><span data-style="SHORTS">Clip</span></ytm-video-with-context-renderer>
+<a data-hide href="https://www.youtube.com/shorts/clip">Standalone link</a>
+<ytd-video-renderer data-keep><a href="/watch?v=video">A video about Shorts</a></ytd-video-renderer>
+<yt-chip-cloud-chip-renderer data-keep>Shorts tutorials</yt-chip-cloud-chip-renderer>
+<output id="result">RUNNING</output>
+<script>
+  async function checkVisibility() {
+    for (let frame = 0; frame < 2; frame++) {
+      await new Promise(requestAnimationFrame);
+    }
+    for (const element of document.querySelectorAll('[data-hide], [data-keep]')) {
+      const hidden = getComputedStyle(element).display === 'none';
+      if (hidden !== element.hasAttribute('data-hide')) {
+        throw new Error(element.outerHTML);
+      }
+    }
+  }
+
+  addEventListener('load', async () => {
+    const result = document.querySelector('#result');
+    try {
+      await checkVisibility();
+      const reused = document.querySelector('#reused');
+      reused.textContent = 'Music';
+      reused.removeAttribute('data-hide');
+      reused.setAttribute('data-keep', '');
+      result.insertAdjacentHTML('beforebegin',
+        '<ytd-rich-item-renderer data-hide><a href="/shorts/new">New clip</a></ytd-rich-item-renderer>' +
+        '<yt-chip-cloud-chip-renderer data-hide>Shorts</yt-chip-cloud-chip-renderer>');
+      await checkVisibility();
+      result.textContent = 'PASS';
+    } catch (error) {
+      result.textContent = 'FAIL: ' + error.message;
+    }
+  });
+</script>
